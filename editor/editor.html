@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>FrameSnap Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0E0E12; color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+    .bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; background: rgba(24,24,32,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid #272733; }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    button, select { border: 1px solid #3F3F52; background: #1C1C26; color: #F8FAFC; border-radius: 9999px; padding: 6px 12px; font-weight: 600; font-size: 12px; cursor: pointer; }
+    button.active, button:hover { background: #4F46E5; border-color: #4F46E5; }
+    .pri { background: #10B981; border-color: #10B981; color: #052E16; }
+    .pri:hover { background: #34D399; border-color: #34D399; }
+    .banner { display: none; margin: 12px 18px 0; padding: 10px 14px; border-radius: 10px; background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); color: #FCA5A5; font-size: 13px; font-weight: 600; }
+    .banner.show { display: block; }
+    .stage { position: relative; flex: 1; display: grid; place-items: center; padding: 24px; overflow: auto; }
+    canvas { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); cursor: crosshair; }
+    .text-pop { position: fixed; z-index: 30; display: none; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 10px; background: #181822; border: 1px solid #4F46E5; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+    .text-pop.show { display: flex; }
+    .text-pop input { background: #0E0E12; color: #F8FAFC; border: 1px solid #3F3F52; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; outline: none; min-width: 180px; }
+    .color-dot { width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 2px solid #3F3F52; background: transparent; overflow: hidden; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <strong>FrameSnap Studio</strong>
+    <div class="tools">
+      <button id="tBlur" class="active">Privacy Pixelate</button>
+      <button id="tBox">Highlight Box</button>
+      <button id="tArrow">Arrow</button>
+      <button id="tStep">Step (1,2,3)</button>
+      <button id="tText">Text</button>
+      <button id="tCrop">Crop</button>
+      <input type="color" id="colorPick" class="color-dot" value="#EF4444" title="Annotation color">
+      <button id="tBeau">Beautify Backdrop</button>
+      <select id="backdropPick" title="Backdrop gradient">
+        <option value="aurora">Aurora</option>
+        <option value="sunset">Sunset</option>
+        <option value="slate">Midnight</option>
+      </select>
+      <button id="tUndo">Undo</button>
+      <button id="tReset">Reset</button>
+    </div>
+    <div class="tools">
+      <button class="pri" id="copyBtn">Copy PNG</button>
+      <button id="dlBtn">Save PNG</button>
+    </div>
+  </div>
+  <div class="banner" id="errBanner"></div>
+  <div class="stage"><canvas id="cv"></canvas></div>
+  <div class="text-pop" id="textPop">
+    <input id="textInput" placeholder="Type label and press Enter...">
+    <button id="textOkBtn" class="pri" style="padding:5px 10px">Add</button>
+    <button id="textCancelBtn" style="padding:5px 9px">×</button>
+  </div>
+  <script src="editor.js"></script>
+</body>
+</html>
