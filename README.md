@@ -6,6 +6,16 @@
 
 ![FrameSnap Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Capture Studio | 2. Redact, Highlight & Callouts |
+| :---: | :---: |
+| ![1. Capture Studio](docs/01-overview.png)<br>_Loads captured viewport or region directly onto an editable canvas._ | ![2. Redact, Highlight & Callouts](docs/02-action.png)<br>_Draw rectangles, blur boxes, arrows, and numbered step callouts._ |
+
+| 3. Gradient Beautify Frame | 4. Reset & Export PNG |
+| :---: | :---: |
+| ![3. Gradient Beautify Frame](docs/03-controls.png)<br>_One-click rounded gradient framing ready for docs and release notes._ | ![4. Reset & Export PNG](docs/04-result.png)<br>_Reset annotations cleanly or copy/download crisp PNG files._ |
+
 ## Overview
 Capture screenshots, irreversibly pixelate sensitive info, add numbered steps, beautify, and copy PNG. Built using `Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -51,6 +61,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 editor/
   editor.html
   editor.js
